@@ -1,0 +1,15 @@
+# Example configuration: The agent accounts every host gets: agent-ro and agent-rw, their IDs, groups and shell.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+agent_access_accounts:
+  - user: agent-ro
+    role: ro
+    uid: 4001
+    gid: 4001
+    groups: [systemd-journal, adm]
+  - user: agent-rw
+    role: rw
+    uid: 4002
+    gid: 4002
+agent_access_home_base: /home
+agent_access_shell: /bin/bash

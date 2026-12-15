@@ -1,0 +1,2 @@
+# example: true makes every command that reaches a live system refuse this tree; set it to false in a copy that describes your own installation.
+example: true

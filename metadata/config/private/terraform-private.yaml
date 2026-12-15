@@ -1,0 +1,5 @@
+# Example configuration: The private Terraform root: which node and identity it uses.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+provider_node: node01
+identity: terraform

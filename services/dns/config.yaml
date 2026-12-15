@@ -1,0 +1,20 @@
+# Example configuration: The octoDNS configuration: where the zones are read from and where they are rendered.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+manager:
+  max_workers: 2
+providers:
+  zones:
+    class: octodns.provider.yaml.YamlProvider
+    directory: ./zones
+    default_ttl: 300
+    enforce_order: true
+  private_yaml:
+    class: octodns.provider.yaml.YamlProvider
+    directory: ./rendered/private
+    default_ttl: 300
+    enforce_order: true
+zones:
+  lab.example.net.:
+    sources: [zones]
+    targets: [private_yaml]

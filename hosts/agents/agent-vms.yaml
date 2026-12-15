@@ -1,0 +1,30 @@
+# Example configuration: The VMs that agent sessions run on: their size, address and node.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+agent_vms:
+  - name: workbench01
+    name_confirmed: true
+    fqdn: workbench01.lab.example.net
+    roles: [agent-host]
+    segment: primary
+    template_image: debian-13
+    pool: agent-hosts
+    protection: true
+    node: node02
+    address: 192.0.2.61
+    vmid: 1061
+    size_class: large
+    datastore_id: local-lvm
+  - name: workbench02
+    name_confirmed: true
+    fqdn: workbench02.lab.example.net
+    roles: [agent-host]
+    segment: primary
+    template_image: debian-13
+    pool: agent-hosts
+    protection: true
+    node: node03
+    address: 192.0.2.62
+    vmid: 1062
+    size_class: large
+    datastore_id: local-lvm

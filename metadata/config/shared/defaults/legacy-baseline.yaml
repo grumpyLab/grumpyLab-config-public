@@ -1,0 +1,9 @@
+# Example configuration: Settings for hosts built before the framework, until they are rebuilt.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+timezone_name: Etc/UTC
+common_baseline_packages: [curl, git, sudo, software-properties-common, vim]
+common_remove_packages: [telnet]
+managed_local_users: []
+# Addresses sshguard never blocks: the host itself and the bastion, so a typo there cannot lock agents out.
+sshguard_whitelist: [127.0.0.1/32, 192.0.2.20/32]

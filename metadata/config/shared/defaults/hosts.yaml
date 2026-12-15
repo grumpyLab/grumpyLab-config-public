@@ -1,0 +1,9 @@
+# Example configuration: Defaults that every host inherits unless its own data says otherwise.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+host_defaults:
+  ansible_user: deploy
+  timezone: Etc/UTC
+  primary_dns: [192.0.2.1]
+  ntp_servers: [192.0.2.1]
+  private_domain: lab.example.net
