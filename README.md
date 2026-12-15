@@ -24,7 +24,7 @@ make config-validate   # the values: addresses, names and references agree
 
 1. Copy this tree into a **new private** repository. Don't fork it: a fork of a public repository is public too.
 2. Set `example: false` in `grumpylab-config.yaml`, and add `core.ref` with the core commit you use.
-3. Replace the example lab's names and addresses with your own, file by file. The README in each folder says what its files are for.
+3. Replace the example lab's names, addresses and every key with your own, file by file: the example's keys are deliberately malformed, so that no server accepts them. The README in each folder says what its files are for.
 4. Run `make config-check` and `make config-validate` until both pass.
 
 What a configuration must and may contain is the core's layout list, `metadata/configuration-layout.tsv`, with the rules in its [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/data-specification.md#configuration-tree). Secrets never go in it: `.env`, keys and Terraform state stay out of Git.
@@ -40,4 +40,6 @@ What a configuration must and may contain is the core's layout list, `metadata/c
 | `metadata/config/shared/` | The service catalog, defaults, and the names of the secrets |
 | `metadata/config/private/` | Settings for the private side: Proxmox access and templates, the agent sandbox and hosts, DNS, the directory, backups |
 | `services/dns/zones/` | The DNS zones, one file per zone |
-| `iac/terraform/environments/` | The Terraform roots that build this installation's VMs, using the core's modules |
+| `iac/terraform/environments/` | The Terraform roots that build this installation's VMs, using the core's modules; `public/` for hosts at a provider (none here) |
+| `metadata/config/public/`, `metadata/config/hybrid/` | Settings for services reached from the internet, or from both sides; the example's need none beyond the shared catalog |
+| `hosts/public/`, `metadata/inventory/public/` | Hosts at a hosting or cloud provider and their inventory (none here) |

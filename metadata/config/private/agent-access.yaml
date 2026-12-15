@@ -6,12 +6,14 @@ agent_access_key_sources:
   - 192.0.2.20
 agent_access_jump_addresses:
   bastion01.lab.example.net: 192.0.2.20
+# Every key here is deliberately malformed (its length field is not 32), so that no
+# server accepts it: replace each one with your own.
 agent_access_public_keys:
   agent-ro:
     - key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI0WytMZGBmkYwMwIQ2iCfrK38qvqTJSqbo0866DU8mVw agent-ro@example
       expires: '2027-01-01'
   agent-rw:
-    - key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJaXVjFUJU60btzb0yb9nWei55aawdXZfql2gXS0npTg agent-rw@example
+    - key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIcnh6iwkd06sH53iaC6nEFibLKYoJJ3mjXvqGQaSZXwM agent-rw@example
       expires: '2027-01-01'
 agent_access_withheld:
   agent_hosts:

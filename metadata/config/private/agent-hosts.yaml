@@ -6,6 +6,7 @@ agent_host_uid: 1500
 agent_host_home: /home/agent
 agent_host_claude_channel: stable
 agent_host_ssh_users: [agent, deploy, agent-ro]
+# Deliberately malformed, so that no server accepts it: replace it with your own key.
 agent_host_authorized_keys:
   - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIkpozLcczB9S1uxjykkMipg3JBzKb9aHpg8y9BKU7OQY operator@example
 agent_host_key_sources: []
