@@ -3,10 +3,69 @@
   "permissions": {
     "disableBypassPermissionsMode": "disable",
     "deny": [
-      "Read(./.env)",
-      "Read(./secrets/runtime/**)",
-      "Read(**/*.tfstate)",
-      "Read(**/*.tfplan)"
+      "Bash(make tf-apply-private*)",
+      "Bash(scripts/toolbox make tf-apply-private*)",
+      "Bash(terraform apply*)",
+      "Bash(scripts/toolbox terraform apply*)",
+      "Bash(terraform -chdir=* apply*)",
+      "Bash(scripts/toolbox terraform -chdir=* apply*)",
+      "Bash(scripts/private-tf apply*)",
+      "Bash(./scripts/private-tf apply*)",
+      "Bash(python3 scripts/private-tf apply*)",
+      "Bash(scripts/toolbox python3 scripts/private-tf apply*)",
+      "Bash(terraform destroy*)",
+      "Bash(scripts/toolbox terraform destroy*)",
+      "Bash(terraform -chdir=* destroy*)",
+      "Bash(scripts/toolbox terraform -chdir=* destroy*)",
+      "Bash(terraform import*)",
+      "Bash(scripts/toolbox terraform import*)",
+      "Bash(terraform state *)",
+      "Bash(scripts/toolbox terraform state *)",
+      "Bash(make dns-apply*)",
+      "Bash(scripts/toolbox make dns-apply*)",
+      "Bash(make dns-force*)",
+      "Bash(scripts/toolbox make dns-force*)",
+      "Bash(octodns apply*)",
+      "Bash(scripts/toolbox octodns apply*)",
+      "Bash(octodns force*)",
+      "Bash(scripts/toolbox octodns force*)",
+      "Bash(octodns-sync *--doit*)",
+      "Bash(scripts/toolbox octodns-sync *--doit*)",
+      "Bash(make bws-push*)",
+      "Bash(scripts/toolbox make bws-push*)",
+      "Bash(scripts/push-secrets-manager.py*)",
+      "Bash(scripts/toolbox scripts/push-secrets-manager.py*)",
+      "Bash(python3 scripts/push-secrets-manager.py*)",
+      "Bash(scripts/toolbox python3 scripts/push-secrets-manager.py*)",
+      "Bash(bws secret create*)",
+      "Bash(scripts/toolbox bws secret create*)",
+      "Bash(bws secret edit*)",
+      "Bash(scripts/toolbox bws secret edit*)",
+      "Bash(bws secret delete*)",
+      "Bash(scripts/toolbox bws secret delete*)",
+      "Bash(make sandbox-host-apply*)",
+      "Bash(scripts/toolbox make sandbox-host-apply*)",
+      "Bash(make ldap-ids-apply*)",
+      "Bash(scripts/toolbox make ldap-ids-apply*)",
+      "Bash(scripts/sandbox-host-tf apply*)",
+      "Bash(scripts/toolbox scripts/sandbox-host-tf apply*)",
+      "Bash(python3 scripts/sandbox-host-tf apply*)",
+      "Bash(scripts/toolbox python3 scripts/sandbox-host-tf apply*)",
+      "Read(//etc/grumpylab/**)",
+      "Read(//run/grumpylab-agent/**)",
+      "Read(//**/.env)",
+      "Read(//**/secrets/runtime/**)",
+      "Read(//**/*.tfstate)",
+      "Read(//**/*.tfstate.*)",
+      "Read(//**/*.tfplan)",
+      "Read(//**/terraform.tfvars)",
+      "Read(//**/terraform.tfvars.json)",
+      "Read(//**/*.auto.tfvars)",
+      "Read(//**/*.auto.tfvars.json)",
+      "Read(//**/.env.bak-*)",
+      "Read(//**/.env.local)",
+      "Edit(//**/.env)",
+      "Edit(//**/.env.bak-*)"
     ]
   },
   "allowManagedHooksOnly": true,
@@ -19,6 +78,29 @@
             "type": "command",
             "command": "/usr/bin/python3 -I /usr/local/lib/grumpylab/agent-guard",
             "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I /usr/local/lib/grumpylab/session-title",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/bin/python3 -I /usr/local/lib/grumpylab/session-title",
+            "timeout": 5
           }
         ]
       }
