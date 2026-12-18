@@ -1,0 +1,50 @@
+name: Config check
+
+# The example against the core it pins (core.ref): make config-check, run in the
+# core's toolbox, with this repository as the configuration tree.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: config-check-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  config-check:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the example configuration
+        uses: actions/checkout@v4
+        with:
+          path: config
+
+      - name: Read core.ref
+        id: core
+        run: echo "ref=$(tr -d '[:space:]' < config/core.ref)" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout the core at core.ref
+        uses: actions/checkout@v4
+        with:
+          repository: grumpyLab/grumpyLab-core
+          ref: ${{ steps.core.outputs.ref }}
+          path: core
+
+      - name: Build the core's toolbox
+        run: |
+          docker build -t grumpylab-bootstrap-toolbox:ci \
+            -f core/services/containers/bootstrap/podman-compose/Containerfile \
+            core/services/containers/bootstrap/podman-compose
+
+      - name: make config-check
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace/core \
+            -e GRUMPYLAB_CONFIG_DIR=/workspace/config -e ANSIBLE_HOME=/tmp/ansible-home \
+            grumpylab-bootstrap-toolbox:ci make config-check
