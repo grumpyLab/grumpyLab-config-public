@@ -12,8 +12,8 @@ jobs:
     comment: Weekly
     schedule: sun 01:00
     vms: [9001, 9002]
-    keep_last: 2
-    max_age_days: 8
+    keep_last: 4
+    max_age_days: 9
   - node: node02
     id: backup-example-2
     comment: Monthly

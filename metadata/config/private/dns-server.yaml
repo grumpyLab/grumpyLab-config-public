@@ -14,10 +14,10 @@ reverse_zones:
     198.51.100.53: ns3.lab.example.net.
 soa:
   mname: ns1.lab.example.net.
-  refresh: 3600
-  retry: 900
+  refresh: 7200
+  retry: 1800
   expire: 1209600
-  minimum: 300
+  minimum: 600
 validate_names: [ns1, old-dns-a, ldap01]
 validate_outside_names: [www.example.com, example.org, iana.org, debian.org]
 validate_broken_dnssec_name: dnssec-failed.org
