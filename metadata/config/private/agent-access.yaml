@@ -20,8 +20,8 @@ agent_access_withheld:
     - agent-rw
 agent_access_exceptions:
   bastion01: The jump host, set up by hand
-  old-dns-a: Outside the framework
-  old-dns-b: Outside the framework
+  mail01: Managed outside the framework
+  vault01: Managed outside the framework
   fw01a: Configured by API
   fw01b: Configured by API
   nas01: Storage appliance

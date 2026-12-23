@@ -21,7 +21,7 @@ outer:
     max_days: 30
   idle:
     shutdown_minutes: 60
-    check_minutes: 5
+    check_minutes: 10
   network:
     bridge: vmbr0
     address: 192.0.2.70/24
@@ -59,7 +59,7 @@ inner:
     start: 6000
     end: 6999
   nat:
-    bridge: vmbr10
+    bridge: vmbr20
     cidr: 10.200.0.0/24
     gateway: 10.200.0.1
     dhcp_range:
@@ -69,7 +69,7 @@ inner:
       start: 10.200.0.10
       end: 10.200.0.49
   ttl:
-    default_hours: 8
+    default_hours: 4
     max_hours: 72
   quotas:
     max_vms: 4

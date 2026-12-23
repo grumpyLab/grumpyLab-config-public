@@ -11,7 +11,7 @@ infra_vms:
     template_image: debian-13
     pool: foundation
     protection: true
-    node: node02
+    node: node01
     address: 192.0.2.53
     vmid: 1053
     size_class: small
@@ -24,7 +24,7 @@ infra_vms:
     template_image: debian-13
     pool: foundation
     protection: true
-    node: node03
+    node: node02
     address: 192.0.2.54
     vmid: 1054
     size_class: small
