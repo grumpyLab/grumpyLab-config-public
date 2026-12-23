@@ -23,7 +23,7 @@ agent_vms:
     template_image: debian-13
     pool: agent-hosts
     protection: true
-    node: node02
+    node: node01
     address: 192.0.2.62
     vmid: 1062
     size_class: large

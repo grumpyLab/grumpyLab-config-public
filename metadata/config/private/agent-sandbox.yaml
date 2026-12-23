@@ -17,7 +17,7 @@ outer:
     storage: local-lvm
   agent_rw_standing_sudo: true
   lifetime:
-    warn_days: 21
+    warn_days: 25
     max_days: 30
   idle:
     shutdown_minutes: 60
@@ -70,7 +70,7 @@ inner:
       end: 10.200.0.49
   ttl:
     default_hours: 4
-    max_hours: 48
+    max_hours: 72
   quotas:
     max_vms: 4
     max_memory_mib: 8192

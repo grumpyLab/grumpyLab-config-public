@@ -76,6 +76,8 @@ pve_access_targets:
       comment: Production workload VMs managed by the private Terraform root
     - id: foundation
       comment: "Foundational infrastructure VMs, operator-applied only"
+    - id: agent-hosts
+      comment: "Agent session hosts, operator-applied only"
     storage_content:
       nfs-nas01-vms:
       - import
@@ -145,6 +147,10 @@ pve_access_targets:
         - path: /pool/foundation
           role: GrumpylabTerraformVM
         - path: /pool/foundation
+          role: GrumpylabPoolMember
+        - path: /pool/agent-hosts
+          role: GrumpylabTerraformVM
+        - path: /pool/agent-hosts
           role: GrumpylabPoolMember
         - path: /sdn/zones/localnetwork/vmbr2
           role: PVESDNUser

@@ -21,6 +21,10 @@ infra02:
   ttl: 3600
   type: A
   value: 192.0.2.54
+mail01:
+  ttl: 3600
+  type: A
+  value: 198.51.100.25
 node01:
   ttl: 3600
   type: A
@@ -45,6 +49,7 @@ ns3:
   ttl: 3600
   type: A
   value: 198.51.100.53
+# old-dns-a and old-dns-b are older servers outside the framework.
 old-dns-a:
   ttl: 3600
   type: A
@@ -61,3 +66,7 @@ ldap02:
   ttl: 3600
   type: CNAME
   value: infra02.lab.example.net.
+vault01:
+  ttl: 3600
+  type: A
+  value: 192.0.2.42
