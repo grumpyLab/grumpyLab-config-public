@@ -11,6 +11,7 @@ targets:
     kind: hypervisor
     hypervisor: node01
     identity: template-builder
+    login_user: deploy
     image_cache_storage: nfs-nas01-vms
     snippets_storage: nfs-nas01-vms
     template_storage: local-lvm
@@ -75,6 +76,7 @@ targets:
   sandbox:
     kind: sandbox
     identity: agent
+    login_user: agent
     image_cache_storage: local
     snippets_storage: local
     template_storage: local
