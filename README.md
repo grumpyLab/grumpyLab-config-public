@@ -2,30 +2,36 @@
 
 An invented installation of [grumpyLab](https://github.com/grumpyLab/grumpyLab-core), complete enough to show what a configuration holds and where each part goes. Start your own from it.
 
-**A one-time sample.** It was written once, from the core's invented [example lab](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/example-lab.yaml), and nobody keeps it up to date. When a newer core asks for something this sample lacks, `make config-check` says what, and the core's documents say how to add it. Nothing here describes a real network: every name, address and key is invented, and the addresses are reserved for documentation and benchmarks.
+**It follows the core, some way behind.** It was written from the core's invented [example lab](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/example-lab.yaml). When the core gets a new or changed setting, file or folder, this example gets it too, but later and by a change of its own. `core.ref` names the core commit it fits. With a newer core something can be missing: the two checks below say what, and the core's documents say how to add it. Your own copy is yours to bring forward; nothing updates it.
+
+Nothing here describes a real network: every name, address and key is invented, and the addresses are reserved for documentation and benchmarks.
 
 ## How it fits with the core
 
-The core holds the code and the rules; a configuration holds one installation's facts, in the same paths. You run the core with the configuration beside it:
+The core holds the code and the rules; a configuration holds one installation's facts, in the same paths. You run the core with the configuration beside it. To try it with this example, you need Git and [Podman with a compose provider](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/runbooks/set-up-the-toolbox.md):
 
 ```bash
 git clone https://github.com/grumpyLab/grumpyLab-core.git
-git clone <your configuration>
+git clone https://github.com/grumpyLab/grumpyLab-config-public.git
 cd grumpyLab-core
-git checkout "$(cat ../<your configuration>/core.ref)"   # the core commit the configuration names
-export GRUMPYLAB_CONFIG_DIR="$(cd ../<your configuration> && pwd)"
-make config-check      # the layout: every required file there, no unknown one
-make config-validate   # the values: addresses, names and references agree
+git checkout "$(cat ../grumpyLab-config-public/core.ref)"   # the core commit the configuration names
+export GRUMPYLAB_CONFIG_DIR="$(cd ../grumpyLab-config-public && pwd)"
+GRUMPYLAB_CONFIG_HOST_DIR="$GRUMPYLAB_CONFIG_DIR" make bootstrap-quickstart   # builds and starts the toolbox, with both folders in it
+scripts/toolbox make config-check      # the layout: every required file there, no unknown one
+scripts/toolbox make config-validate   # the values: addresses, names and references agree
 ```
+
+The checks run in the toolbox, a container that has every tool they need. With a configuration of your own, put its folder in place of `grumpyLab-config-public`.
 
 `grumpylab-config.yaml` marks this tree `example: true`, so every command that reaches a live system refuses it. Validation and the offline checks run.
 
 ## Starting your own installation
 
 1. Copy this tree into a **new private** repository. Don't fork it: a fork of a public repository is public too.
-2. Set `example: false` in `grumpylab-config.yaml`, and add `core.ref` with the core commit you use.
-3. Replace the example lab's names, addresses and every key with your own, file by file: the example's keys are deliberately malformed, so that no server accepts them. The README in each folder says what its files are for.
-4. Run `make config-check` and `make config-validate` until both pass.
+2. Set `example: false` in `grumpylab-config.yaml`.
+3. Replace the example lab's names, addresses and every key with your own, file by file: the example's keys are deliberately malformed, so that no server accepts them. The README files in the folders say what is where.
+4. Run `scripts/toolbox make config-check` and `scripts/toolbox make config-validate` until both pass. The toolbox has to have your configuration's folder: recreate it once with `GRUMPYLAB_CONFIG_HOST_DIR=<your configuration's folder> make bootstrap-recreate`.
+5. Leave `core.ref` as it is at first: it names the core commit that this example was checked with. Change it when you want a newer core. Check that commit out in the core, run both checks, and write its full number into `core.ref` when they pass.
 
 What a configuration must and may contain is the core's layout list, `metadata/configuration-layout.tsv`, with the rules in its [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/data-specification.md#configuration-tree). Secrets never go in it: `.env`, keys and Terraform state stay out of Git.
 
