@@ -1,0 +1,16 @@
+# Example configuration: The operators: people with their own login on managed hosts, which works without the directory.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# The rules are in the core's docs/access-specification.md#operators.
+---
+operators:
+  - name: example-operator
+    uid: 70001
+    gid: 70001
+    shell: /bin/bash
+    # Admin rights come from sudo with the person's own password (make operator-password), never from here.
+    groups: [sudo]
+    # Deliberately malformed (one byte too short), so that no server accepts it: replace it with your own.
+    public_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAHyXUDKwBHj5TqQPzgPkGgtzSovbfq/ELq69rp0LglPU= example-operator@example
+    # Inventory groups or hosts. Never an agent host: no person logs in there.
+    hosts: [proxmox, kubernetes_control_plane, kubernetes_workers, podman_hosts, infra01, infra02]
