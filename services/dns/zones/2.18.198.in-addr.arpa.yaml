@@ -1,0 +1,7 @@
+# Example configuration: The reverse zone 2.18.198.in-addr.arpa: its name servers. octoDNS makes the PTR records (auto-arpa).
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+'':
+  - ttl: 3600
+    type: NS
+    values: [ns1.lab.example.net., ns2.lab.example.net., ns3.lab.example.net.]

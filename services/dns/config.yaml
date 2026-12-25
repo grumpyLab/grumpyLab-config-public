@@ -1,14 +1,30 @@
-# Example configuration: The octoDNS configuration: where the zones are read from and where they are rendered.
+# Example configuration: The octoDNS configuration: where the zones are read from and which server they go to.
 # Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
 ---
 manager:
   max_workers: 2
+  # Makes a PTR record for each A record, in the reverse zones that name auto-arpa as a source. An address with
+  # several names gets one PTR, to the first name in the alphabet, unless a record sets auto_arpa_priority.
+  auto_arpa:
+    ttl: 300
+    max_auto_arpa: 1
 providers:
   zones:
     class: octodns.provider.yaml.YamlProvider
     directory: ./zones
     default_ttl: 300
     enforce_order: true
+  # The primary DNS server, changed through signed updates (RFC 2136). Host and port come from the environment when
+  # they are set there, and otherwise are the ones after the second slash. The key's secret has no such value here:
+  # scripts/octodns fetches it from the primary for each run.
+  internal_rfc2136:
+    class: octodns_bind.Rfc2136Provider
+    host: env/INTERNAL_DNS_HOST/192.0.2.53
+    port: env/INTERNAL_DNS_PORT/53
+    key_name: grumpylab-update
+    key_secret: env/INTERNAL_DNS_KEY_SECRET
+    key_algorithm: hmac-sha256
+  # Instead of a server: writes the zones into files. For an installation that hasn't moved to its own servers yet.
   private_yaml:
     class: octodns.provider.yaml.YamlProvider
     directory: ./rendered/private
@@ -17,4 +33,16 @@ providers:
 zones:
   lab.example.net.:
     sources: [zones]
-    targets: [private_yaml]
+    targets: [internal_rfc2136]
+  2.0.192.in-addr.arpa.:
+    sources: [zones, auto-arpa]
+    targets: [internal_rfc2136]
+  2.18.198.in-addr.arpa.:
+    sources: [zones, auto-arpa]
+    targets: [internal_rfc2136]
+  113.0.203.in-addr.arpa.:
+    sources: [zones, auto-arpa]
+    targets: [internal_rfc2136]
+  100.51.198.in-addr.arpa.:
+    sources: [zones, auto-arpa]
+    targets: [internal_rfc2136]
