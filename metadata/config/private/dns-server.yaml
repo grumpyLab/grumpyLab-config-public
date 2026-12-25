@@ -28,10 +28,13 @@ profiles:
     query_sources: [10.20.30.0/24]
     recursion: true
     forwarders: []
+    # The primary signs the zones. This needs exactly one VM with the role dns-primary.
+    dnssec_policy: default
+    # The primary makes the key itself and has the only copy; services/dns/config.yaml names the same one.
     update_key:
-      name_env: INTERNAL_DNS_KEY_NAME
-      secret_env: INTERNAL_DNS_KEY_SECRET
-      algorithm_env: INTERNAL_DNS_KEY_ALGORITHM
+      generate: true
+      name: grumpylab-update
+      algorithm: hmac-sha256
     # Hosts that check from outside that the servers answer them (make ansible-validate-dns).
     validate_clients: [kube-cp01]
   sandbox:

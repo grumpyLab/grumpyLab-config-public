@@ -1,0 +1,42 @@
+# Example configuration: The certificates, the hosts they go to, and how they are requested (the cert_get_put collection).
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+# Let's Encrypt's test servers, which no client trusts. An installation sets production once that works.
+cert_get_put_environment: staging
+# Accepts the terms of service of the certificate authority.
+cert_get_put_agree_tos: true
+
+# The DNS provider that answers the challenge: Cloudflare, with certbot pinned by its digest. The version stands behind it, for make pinned-images.
+cert_get_put_dns_plugin: dns-cloudflare
+cert_get_put_image: docker.io/certbot/dns-cloudflare@sha256:34ff7178615b444b6b7d5fe5e69c760c15fa5eaf138a0e3931542c2bc28a5a54  # v5.11.0
+cert_get_put_dns_propagation_seconds: 30
+# A file on the get host that the operator puts there, never here: it holds the provider's token.
+cert_get_put_dns_credentials_file: /etc/cert_get_put/credentials
+# Lets the get host look twice a day for what is due.
+cert_get_put_timer_enabled: true
+
+# One entry for each server of a pair, so that they are restarted one after the other.
+cert_get_put_certificates:
+  - name: infra01-ldap
+    # The VM's own name, and the service names in ldap/directory.yaml (tls_service_names).
+    names: [infra01.lab.example.net, ldap01.lab.example.net, ldap02.lab.example.net]
+    renew_before_days: 45
+    targets:
+      - hosts: [infra01]
+        files:
+          - {content: fullchain, path: /etc/ldap/tls/server.crt}
+          - {content: key, path: /etc/ldap/tls/server.key, group: openldap, mode: "0640"}
+        services:
+          - {name: slapd, action: restart}
+        tls_check: {port: 636}
+  - name: infra02-ldap
+    names: [infra02.lab.example.net, ldap01.lab.example.net, ldap02.lab.example.net]
+    renew_before_days: 45
+    targets:
+      - hosts: [infra02]
+        files:
+          - {content: fullchain, path: /etc/ldap/tls/server.crt}
+          - {content: key, path: /etc/ldap/tls/server.key, group: openldap, mode: "0640"}
+        services:
+          - {name: slapd, action: restart}
+        tls_check: {port: 636}

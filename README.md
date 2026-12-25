@@ -44,7 +44,7 @@ What a configuration must and may contain is the core's layout list, `metadata/c
 | `metadata/networks/` | The network segments, the gateways, resolvers and search domain |
 | `metadata/inventory/` | The Ansible inventory |
 | `metadata/config/shared/` | The service catalog, defaults, and the names of the secrets |
-| `metadata/config/private/` | Settings for the private side: Proxmox access and templates, the agent sandbox and hosts, DNS, the directory, backups |
+| `metadata/config/private/` | Settings for the private side: Proxmox access and templates, the agent sandbox and hosts, DNS, the directory, certificates, backups |
 | `services/dns/zones/` | The DNS zones, one file per zone |
 | `iac/terraform/environments/` | The Terraform roots that build this installation's VMs, using the core's modules; `public/` for hosts at a provider (none here) |
 | `metadata/config/public/`, `metadata/config/hybrid/` | Settings for services reached from the internet, or from both sides; the example's need none beyond the shared catalog |
