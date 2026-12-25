@@ -4,6 +4,20 @@
 name: fw01-ha
 role: firewall
 segment: primary
+fqdn: fw01-ha.lab.example.net
+host_type: virtual
+machine_arch: x86_64
+runtime: vm
+platform_role: firewall
+foundational: true
+environment: private
+location: home-lab
+owner: platform
+health_check_method: https-on-each-node
+logging_destination: local-on-each-node
+metrics_path: none
+backup_posture: configuration-export
+runbook: docs/technical-specification.md
 nodes:
   - name: fw01a
     fqdn: fw01a.lab.example.net

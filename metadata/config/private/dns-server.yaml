@@ -18,7 +18,7 @@ soa:
   retry: 1800
   expire: 1209600
   minimum: 600
-validate_names: [ns1, old-dns-a, ldap01]
+validate_names: [ns1, infra01, ldap01]
 validate_outside_names: [www.example.com, example.org, iana.org, debian.org]
 validate_broken_dnssec_name: dnssec-failed.org
 profiles:

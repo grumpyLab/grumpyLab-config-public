@@ -49,15 +49,6 @@ ns3:
   ttl: 3600
   type: A
   value: 198.51.100.53
-# old-dns-a and old-dns-b are older servers outside the framework.
-old-dns-a:
-  ttl: 3600
-  type: A
-  value: 192.0.2.31
-old-dns-b:
-  ttl: 3600
-  type: A
-  value: 192.0.2.32
 ldap01:
   ttl: 3600
   type: CNAME

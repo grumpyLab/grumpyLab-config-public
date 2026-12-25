@@ -1,0 +1,61 @@
+# Example configuration: The Kubernetes VMs of the private cluster: addresses, roles and operational data.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# No Terraform root builds them yet, so they have no node, VM ID or size here.
+---
+cluster: private
+control_plane:
+  - name: kube-cp01
+    fqdn: kube-cp01.lab.example.net
+    address: 203.0.113.50
+    host_type: virtual
+    machine_arch: x86_64
+    runtime: kubernetes
+    platform_role: kubernetes-control-plane
+    segment: private
+    foundational: false
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: kubelet
+    logging_destination: journald
+    metrics_path: /metrics
+    backup_posture: etcd-and-git-recovery
+    runbook: docs/technical-specification.md
+workers:
+  - name: kube-wk01
+    fqdn: kube-wk01.lab.example.net
+    address: 203.0.113.51
+    host_type: virtual
+    machine_arch: x86_64
+    runtime: kubernetes
+    platform_role: kubernetes-worker
+    segment: private
+    foundational: false
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: kubelet
+    logging_destination: journald
+    metrics_path: /metrics
+    backup_posture: rebuild-from-repo
+    runbook: docs/technical-specification.md
+  - name: kube-wk02
+    fqdn: kube-wk02.lab.example.net
+    address: 203.0.113.52
+    host_type: virtual
+    machine_arch: x86_64
+    runtime: kubernetes
+    platform_role: kubernetes-worker
+    segment: private
+    foundational: false
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: kubelet
+    logging_destination: journald
+    metrics_path: /metrics
+    backup_posture: rebuild-from-repo
+    runbook: docs/technical-specification.md
+ingress:
+  hostname: ingress.lab.example.net
+  address: 203.0.113.60
