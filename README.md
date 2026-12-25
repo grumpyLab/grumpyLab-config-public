@@ -40,7 +40,7 @@ What a configuration must and may contain is the core's layout list, `metadata/c
 | Folder | Holds |
 |---|---|
 | `grumpylab-config.yaml` | Whether this tree is an example |
-| `hosts/` | One file per kind of host: the hypervisors, the firewall pair, the foundation VMs, the agent VMs, the container host |
+| `hosts/` | One file per kind of host: the hypervisors, the firewall pair, the foundation VMs, the agent VMs, the container host, the Kubernetes VMs, the storage appliance |
 | `metadata/networks/` | The network segments, the gateways, resolvers and search domain |
 | `metadata/inventory/` | The Ansible inventory |
 | `metadata/config/shared/` | The service catalog, defaults, and the names of the secrets |

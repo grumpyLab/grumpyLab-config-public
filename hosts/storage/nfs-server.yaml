@@ -1,0 +1,33 @@
+# Example configuration: The storage appliance: its addresses and its NFS exports, with the clients of each.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+name: nas01
+role: storage
+# The core only reads this host and compares it with this file; its settings are changed on the appliance itself.
+management_model: validation-only
+platform: synology
+fqdn: nas01.lab.example.net
+environment: private
+host_type: physical
+machine_arch: x86_64
+platform_role: storage-appliance
+segment: primary
+foundational: true
+location: home-lab
+owner: platform
+health_check_method: nfs-export-list
+logging_destination: local
+metrics_path: none
+backup_posture: appliance-snapshots
+runbook: docs/technical-specification.md
+ansible_endpoint: 198.18.2.5
+addresses:
+  primary: 192.0.2.5
+  fs: 198.18.2.5
+# `make ansible-validate-nfs` compares these with the appliance, both ways: a client too many is reported too.
+synology_nfs_trusted_networks: [198.18.2.0/24]
+synology_nfs_required_clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]
+synology_nfs_exports:
+  - path: /volume1/vms
+    purpose: Shared datastore of the hypervisors (nfs-nas01-vms)
+    clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]

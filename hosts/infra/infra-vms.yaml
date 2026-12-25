@@ -13,6 +13,8 @@ infra_vms:
     protection: true
     node: node01
     address: 192.0.2.53
+    # The address of ns1, which this VM carries besides its own. It moves to another VM without the name changing.
+    service_addresses: [192.0.2.31]
     vmid: 1053
     size_class: small
     datastore_id: local-lvm
@@ -26,6 +28,7 @@ infra_vms:
     protection: true
     node: node02
     address: 192.0.2.54
+    service_addresses: [192.0.2.32]  # ns2
     vmid: 1054
     size_class: small
     datastore_id: local-lvm

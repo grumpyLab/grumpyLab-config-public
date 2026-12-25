@@ -7,6 +7,20 @@ notes: []
 hypervisors:
   - name: node01
     role: standalone-hypervisor
+    fqdn: node01.lab.example.net
+    host_type: physical
+    machine_arch: x86_64
+    platform_role: hypervisor
+    segment: primary
+    foundational: true
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: proxmox-api
+    logging_destination: journald
+    metrics_path: none
+    backup_posture: configuration-from-repo
+    runbook: docs/runbooks/converge-proxmox-node.md
     ansible_endpoint: 192.0.2.11
     api_url: https://192.0.2.11:8006/api2/json
     api_ca_file: metadata/config/private/proxmox/ca/node01.pem
@@ -25,6 +39,20 @@ hypervisors:
     storage: [local, local-lvm, nfs-nas01-vms]
   - name: node02
     role: standalone-hypervisor
+    fqdn: node02.lab.example.net
+    host_type: physical
+    machine_arch: x86_64
+    platform_role: hypervisor
+    segment: primary
+    foundational: true
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: proxmox-api
+    logging_destination: journald
+    metrics_path: none
+    backup_posture: configuration-from-repo
+    runbook: docs/runbooks/converge-proxmox-node.md
     ansible_endpoint: 192.0.2.12
     api_url: https://192.0.2.12:8006/api2/json
     api_ca_file: metadata/config/private/proxmox/ca/node02.pem
@@ -43,6 +71,20 @@ hypervisors:
     storage: [local, local-lvm, nfs-nas01-vms]
   - name: node03
     role: standalone-hypervisor
+    fqdn: node03.lab.example.net
+    host_type: physical
+    machine_arch: x86_64
+    platform_role: hypervisor
+    segment: primary
+    foundational: true
+    environment: private
+    location: home-lab
+    owner: platform
+    health_check_method: proxmox-api
+    logging_destination: journald
+    metrics_path: none
+    backup_posture: configuration-from-repo
+    runbook: docs/runbooks/converge-proxmox-node.md
     ansible_endpoint: 192.0.2.13
     api_url: https://192.0.2.13:8006/api2/json
     api_ca_file: metadata/config/private/proxmox/ca/node03.pem

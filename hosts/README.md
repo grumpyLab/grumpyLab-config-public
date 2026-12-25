@@ -9,3 +9,7 @@ One file per kind of host. Each says what the host is, where it runs and how it 
 | `firewalls/firewall-pair.yaml` | The firewall pair `fw01a` and `fw01b`, and the gateway addresses they share. |
 | `agents/agent-vms.yaml` | The VMs that agent sessions run on, `workbench01` and `workbench02`. The private Terraform root builds them, like the foundation VMs. |
 | `podman/hosts.yaml` | The container host `app01`. |
+| `kubernetes/nodes.yaml` | The Kubernetes VMs `kube-cp01`, `kube-wk01` and `kube-wk02`. No Terraform root builds them yet. |
+| `storage/nfs-server.yaml` | The storage appliance `nas01` and its NFS exports. The core only compares it with this file and changes nothing there. |
+
+Each host also carries what is needed to run it: owner, location, how its health is checked, where its logs and metrics go, how it comes back after a loss (`backup_posture`), and its runbook, a path in the core. The [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/data-specification.md#required-host-and-service-properties) explains the properties.
