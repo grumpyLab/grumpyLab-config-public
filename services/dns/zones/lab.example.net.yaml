@@ -13,6 +13,10 @@ bastion01:
   ttl: 3600
   type: A
   value: 192.0.2.20
+bastion02:
+  ttl: 3600
+  type: A
+  value: 192.0.2.21
 infra01:
   ttl: 3600
   type: A

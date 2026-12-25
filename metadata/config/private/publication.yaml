@@ -1,0 +1,12 @@
+# Example configuration: The operator's own names, for the check of what is published.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+#
+# `make publication-check` looks for them in everything that is about to become public: the core's files, and texts and
+# commits checked with it. It finds each one wherever it stands, whatever it looks like, and refuses the text. So list
+# all that could give you away: your name, your addresses and your logins. The check never prints them, only the place.
+# It reads the hosts, addresses and domains of the installation from the other files here; they needn't be repeated.
+---
+operator_identity:
+  - Example Operator
+  - operator@example.net
+  - example-operator

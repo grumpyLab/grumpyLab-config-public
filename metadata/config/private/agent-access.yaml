@@ -1,11 +1,22 @@
 # Example configuration: The agents' accounts on hosts: their public keys with replacement dates, the jump hosts, and the hosts left out.
 # Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
 ---
-agent_access_jump_host: bastion01.lab.example.net
+# Agents reach every other host through whichever jump host is up, in this order.
+agent_access_jump_hosts:
+  - bastion01.lab.example.net
+  - bastion02.lab.example.net
+# Where the other hosts accept the agents' keys from: the jump hosts, and nowhere else.
 agent_access_key_sources:
   - 192.0.2.20
+  - 192.0.2.21
+# For the time when DNS is down. Each address is one of the key sources above.
 agent_access_jump_addresses:
   bastion01.lab.example.net: 192.0.2.20
+  bastion02.lab.example.net: 192.0.2.21
+# Where the jump hosts themselves accept each account's key from: the agent hosts' own addresses.
+agent_access_jump_host_sources:
+  agent-ro: [192.0.2.61/32, 192.0.2.62/32]
+  agent-rw: [192.0.2.61/32, 192.0.2.62/32]
 # Every key here is deliberately malformed (its length field is not 32), so that no
 # server accepts it: replace each one with your own.
 agent_access_public_keys:
@@ -19,7 +30,8 @@ agent_access_withheld:
   agent_hosts:
     - agent-rw
 agent_access_exceptions:
-  bastion01: The jump host, set up by hand
+  bastion01: A jump host, set up by hand
+  bastion02: A jump host, set up by hand
   mail01: Managed outside the framework
   vault01: Managed outside the framework
   fw01a: Configured by API
