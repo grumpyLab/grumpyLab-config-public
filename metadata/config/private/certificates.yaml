@@ -15,12 +15,13 @@ cert_get_put_dns_credentials_file: /etc/cert_get_put/credentials
 # Lets the get host look twice a day for what is due.
 cert_get_put_timer_enabled: true
 
-# One entry for each server of a pair, so that they are restarted one after the other.
+# One entry for each server of a pair, so that they are restarted one after the other. Renewed at 20 days left, which
+# fits the certificates of 45 days that the CA gives from 2028-02-16 on.
 cert_get_put_certificates:
   - name: infra01-ldap
     # The VM's own name, and the service names in ldap/directory.yaml (tls_service_names).
     names: [infra01.lab.example.net, ldap01.lab.example.net, ldap02.lab.example.net]
-    renew_before_days: 45
+    renew_before_days: 20
     targets:
       - hosts: [infra01]
         files:
@@ -31,7 +32,7 @@ cert_get_put_certificates:
         tls_check: {port: 636}
   - name: infra02-ldap
     names: [infra02.lab.example.net, ldap01.lab.example.net, ldap02.lab.example.net]
-    renew_before_days: 45
+    renew_before_days: 20
     targets:
       - hosts: [infra02]
         files:
