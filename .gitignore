@@ -1,0 +1,38 @@
+# What must never be in Git, from the first commit on. Keep it in your own configuration too.
+
+# The settings file that scripts/toolbox-up makes here, and the copies of it that the tools keep
+.env
+.env.*
+!.env.example
+
+# The key folder: the core's tools write an installation's keys there
+secrets/runtime/
+
+# Keys and credentials, wherever they land
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+kubeconfig
+# The pinned certificates of the nodes and the firewalls are public and belong here.
+!metadata/config/private/proxmox/ca/*.pem
+!metadata/config/private/opnsense/ca/*.pem
+
+# Terraform's state, variables and saved plans. Its lock files (.terraform.lock.hcl) are committed.
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+
+# What the core's tools write while they work
+metadata/config/private/ssh/generated/
+services/dns/rendered/
+.sandbox/
+.claude/settings.local.json
+.DS_Store
