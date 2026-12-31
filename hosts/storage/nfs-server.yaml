@@ -24,7 +24,7 @@ ansible_endpoint: 198.18.2.5
 addresses:
   primary: 192.0.2.5
   fs: 198.18.2.5
-# `make ansible-validate-nfs` compares these with the appliance, both ways: a client too many is reported too.
+# `make validate SERVICE=nfs` compares these with the appliance, both ways: a client too many is reported too.
 synology_nfs_trusted_networks: [198.18.2.0/24]
 synology_nfs_required_clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]
 synology_nfs_exports:
