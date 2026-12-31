@@ -1,0 +1,13 @@
+# Example configuration: The services that run in containers, which host has each, and which parts of the pod layout it uses.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+podman_quadlet_deploy_services: []
+
+podman_pod_services:
+  # The certificate job (certificates.yaml) on the get host. It has no address and no name of its own: a timer starts it.
+  - name: cert-get-put
+    host: app01
+    runs_as_root: its image writes the store of keys as root
+    started_by: timer
+    makes_secrets: certbot makes the private keys
+    parts: [config, secrets]

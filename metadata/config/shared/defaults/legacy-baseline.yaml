@@ -3,7 +3,7 @@
 ---
 timezone_name: Etc/UTC
 common_baseline_packages: [curl, git, sudo, software-properties-common, vim]
-common_remove_packages: [telnet]
-managed_local_users: []
+common_baseline_remove_packages: [telnet]
+local_users_managed_users: []
 # Addresses sshguard never blocks: the host itself and the bastion, so a typo there cannot lock agents out.
-sshguard_whitelist: [127.0.0.1/32, 192.0.2.20/32]
+common_baseline_sshguard_whitelist: [127.0.0.1/32, 192.0.2.20/32]

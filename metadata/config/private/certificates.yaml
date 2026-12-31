@@ -10,8 +10,8 @@ cert_get_put_agree_tos: true
 cert_get_put_dns_plugin: dns-cloudflare
 cert_get_put_image: docker.io/certbot/dns-cloudflare@sha256:34ff7178615b444b6b7d5fe5e69c760c15fa5eaf138a0e3931542c2bc28a5a54  # v5.11.0
 cert_get_put_dns_propagation_seconds: 30
-# A file on the get host that the operator puts there, never here: it holds the provider's token.
-cert_get_put_dns_credentials_file: /etc/cert_get_put/credentials
+# Where the get host has the provider's token, in the certificate job's own folder (podman/services.yaml). Never the token itself here.
+cert_get_put_dns_credentials_file: /local/pods/cert-get-put/secrets/credentials
 # Lets the get host look twice a day for what is due.
 cert_get_put_timer_enabled: true
 
