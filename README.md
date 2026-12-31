@@ -16,7 +16,7 @@ git clone https://github.com/grumpyLab/grumpyLab-config-public.git
 cd grumpyLab-core
 git checkout "$(cat ../grumpyLab-config-public/core.ref)"   # the core commit the configuration names
 export GRUMPYLAB_CONFIG_DIR="$(cd ../grumpyLab-config-public && pwd)"
-GRUMPYLAB_CONFIG_HOST_DIR="$GRUMPYLAB_CONFIG_DIR" make bootstrap-quickstart   # builds and starts the toolbox, with both folders in it
+scripts/toolbox-up                     # builds and starts the toolbox, with both folders in it
 scripts/toolbox make config-check      # the layout: every required file there, no unknown one
 scripts/toolbox make config-validate   # the values: addresses, names and references agree
 ```
@@ -30,7 +30,14 @@ The checks run in the toolbox, a container that has every tool they need. With a
 1. Copy this tree into a **new private** repository. Don't fork it: a fork of a public repository is public too.
 2. Set `example: false` in `grumpylab-config.yaml`.
 3. Replace the example lab's names, addresses and every key with your own, file by file: the example's keys are deliberately malformed, so that no server accepts them. The README files in the folders say what is where.
-4. Run `scripts/toolbox make config-check` and `scripts/toolbox make config-validate` until both pass. The toolbox has to have your configuration's folder: recreate it once with `GRUMPYLAB_CONFIG_HOST_DIR=<your configuration's folder> make bootstrap-recreate`.
+4. Give the toolbox your configuration's folder in place of the example's. It is recreated once, so whatever runs in it is cut off. In the core's folder:
+
+   ```bash
+   export GRUMPYLAB_CONFIG_DIR=<absolute path of your configuration>
+   scripts/toolbox-up recreate
+   ```
+
+   Then run `scripts/toolbox make config-check` and `scripts/toolbox make config-validate` until both pass.
 5. Leave `core.ref` as it is at first: it names the core commit that this example was checked with. Change it when you want a newer core. Check that commit out in the core, run both checks, and write its full number into `core.ref` when they pass.
 
 What a configuration must and may contain is the core's layout list, `metadata/configuration-layout.tsv`, with the rules in its [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/specifications/data-specification.md#configuration-tree). Secrets never go in it: `.env`, keys and Terraform state stay out of Git.
