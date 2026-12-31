@@ -19,7 +19,7 @@ health_check_method: nfs-export-list
 logging_destination: local
 metrics_path: none
 backup_posture: appliance-snapshots
-runbook: docs/technical-specification.md
+runbook: docs/specifications/technical-specification.md
 ansible_endpoint: 198.18.2.5
 addresses:
   primary: 192.0.2.5

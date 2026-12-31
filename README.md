@@ -33,7 +33,7 @@ The checks run in the toolbox, a container that has every tool they need. With a
 4. Run `scripts/toolbox make config-check` and `scripts/toolbox make config-validate` until both pass. The toolbox has to have your configuration's folder: recreate it once with `GRUMPYLAB_CONFIG_HOST_DIR=<your configuration's folder> make bootstrap-recreate`.
 5. Leave `core.ref` as it is at first: it names the core commit that this example was checked with. Change it when you want a newer core. Check that commit out in the core, run both checks, and write its full number into `core.ref` when they pass.
 
-What a configuration must and may contain is the core's layout list, `metadata/configuration-layout.tsv`, with the rules in its [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/data-specification.md#configuration-tree). Secrets never go in it: `.env`, keys and Terraform state stay out of Git.
+What a configuration must and may contain is the core's layout list, `metadata/configuration-layout.tsv`, with the rules in its [data specification](https://github.com/grumpyLab/grumpyLab-core/blob/main/docs/specifications/data-specification.md#configuration-tree). Secrets never go in it: `.env`, keys and Terraform state stay out of Git.
 
 ## What is where
 
