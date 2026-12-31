@@ -35,7 +35,7 @@ profiles:
       generate: true
       name: grumpylab-update
       algorithm: hmac-sha256
-    # Hosts that check from outside that the servers answer them (make ansible-validate-dns).
+    # Hosts that check from outside that the servers answer them (make validate SERVICE=dns).
     validate_clients: [kube-cp01]
   sandbox:
     soa_rname: hostmaster.sandbox.invalid.
