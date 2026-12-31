@@ -1,7 +1,8 @@
 name: Config check
 
-# The example against the core it pins (core.ref): make config-check, run in the
-# core's toolbox, with this repository as the configuration tree.
+# The example against the core it pins (core.ref): make config-check and make
+# config-validate, run in the core's toolbox, with this repository as the
+# configuration tree.
 on:
   push:
     branches: [main]
@@ -48,3 +49,10 @@ jobs:
             -v "$GITHUB_WORKSPACE:/workspace" -w /workspace/core \
             -e GRUMPYLAB_CONFIG_DIR=/workspace/config -e ANSIBLE_HOME=/tmp/ansible-home \
             grumpylab-bootstrap-toolbox:ci make config-check
+
+      - name: make config-validate
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE:/workspace" -w /workspace/core \
+            -e GRUMPYLAB_CONFIG_DIR=/workspace/config -e ANSIBLE_HOME=/tmp/ansible-home \
+            grumpylab-bootstrap-toolbox:ci make config-validate
