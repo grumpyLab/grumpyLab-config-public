@@ -20,7 +20,7 @@ control_plane:
     logging_destination: journald
     metrics_path: /metrics
     backup_posture: etcd-and-git-recovery
-    runbook: docs/technical-specification.md
+    runbook: docs/specifications/technical-specification.md
 workers:
   - name: kube-wk01
     fqdn: kube-wk01.lab.example.net
@@ -38,7 +38,7 @@ workers:
     logging_destination: journald
     metrics_path: /metrics
     backup_posture: rebuild-from-repo
-    runbook: docs/technical-specification.md
+    runbook: docs/specifications/technical-specification.md
   - name: kube-wk02
     fqdn: kube-wk02.lab.example.net
     address: 203.0.113.52
@@ -55,7 +55,7 @@ workers:
     logging_destination: journald
     metrics_path: /metrics
     backup_posture: rebuild-from-repo
-    runbook: docs/technical-specification.md
+    runbook: docs/specifications/technical-specification.md
 ingress:
   hostname: ingress.lab.example.net
   address: 203.0.113.60

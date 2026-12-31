@@ -1,6 +1,6 @@
 # Example configuration: The operators: people with their own login on managed hosts, which works without the directory.
 # Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
-# The rules are in the core's docs/access-specification.md#operators.
+# The rules are in the core's docs/specifications/access-specification.md#operators.
 ---
 operators:
   - name: example-operator
