@@ -1,0 +1,13 @@
+# Example configuration: The physical hosts that serve DNS as secondaries, beside the foundation VMs.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# No template builds such a host: what it needs before its first converge is in the core's technical specification (Private DNS servers).
+---
+infra_physical_hosts:
+  - name: dmz-dns01
+    fqdn: dmz-dns01.lab.example.net
+    roles: [dns-secondary]
+    segment: dmz
+    address: 198.51.100.53
+    service_addresses: [198.51.100.33]  # ns3
+    host_type: physical
+    location: home-lab

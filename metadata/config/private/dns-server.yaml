@@ -11,7 +11,7 @@ reverse_zones:
   ptr_names:
     192.0.2.31: ns1.lab.example.net.
     192.0.2.32: ns2.lab.example.net.
-    198.51.100.53: ns3.lab.example.net.
+    198.51.100.33: ns3.lab.example.net.
 soa:
   mname: ns1.lab.example.net.
   refresh: 7200

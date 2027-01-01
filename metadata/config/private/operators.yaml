@@ -13,4 +13,4 @@ operators:
     public_keys:
       - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAHyXUDKwBHj5TqQPzgPkGgtzSovbfq/ELq69rp0LglPU= example-operator@example
     # Inventory groups or hosts. Never an agent host: no person logs in there.
-    hosts: [proxmox, kubernetes_control_plane, kubernetes_workers, podman_hosts, infra01, infra02]
+    hosts: [proxmox, kubernetes_control_plane, kubernetes_workers, podman_hosts, infra01, infra02, dmz-dns01]
