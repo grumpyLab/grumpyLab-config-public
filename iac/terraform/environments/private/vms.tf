@@ -1,5 +1,8 @@
 # The VMs this root builds: the foundation VMs (hosts/infra/infra-vms.yaml)
 # and the agent VMs (hosts/agents/agent-vms.yaml), one module block per node.
+# A VM gets its node's own processor type, unless its entry there has cpu_type: {value: ..., reason: ...}.
+# A running VM restarts during the apply when its type changes, so change two that stand in for each other
+# in two applies (the core's technical specification, VM size classes).
 locals {
   segments        = yamldecode(file("${local.repo}/metadata/networks/segments.yaml")).network_segments
   cloud_init_user = yamldecode(file("${local.repo}/metadata/config/shared/defaults/hosts.yaml")).host_defaults.ansible_user
@@ -28,6 +31,7 @@ module "vm_node01" {
   node_name       = each.value.node
   template_image  = each.value.template_image
   cores           = local.size_classes[each.value.size_class].cores
+  cpu_type        = try(each.value.cpu_type.value, null)
   memory_mb       = local.size_classes[each.value.size_class].memory_mb
   memory_min_mb   = local.size_classes[each.value.size_class].memory_min_mb
   disk_size       = local.size_classes[each.value.size_class].disk_size
@@ -54,6 +58,7 @@ module "vm_node02" {
   node_name       = each.value.node
   template_image  = each.value.template_image
   cores           = local.size_classes[each.value.size_class].cores
+  cpu_type        = try(each.value.cpu_type.value, null)
   memory_mb       = local.size_classes[each.value.size_class].memory_mb
   memory_min_mb   = local.size_classes[each.value.size_class].memory_min_mb
   disk_size       = local.size_classes[each.value.size_class].disk_size
@@ -80,6 +85,7 @@ module "vm_node03" {
   node_name       = each.value.node
   template_image  = each.value.template_image
   cores           = local.size_classes[each.value.size_class].cores
+  cpu_type        = try(each.value.cpu_type.value, null)
   memory_mb       = local.size_classes[each.value.size_class].memory_mb
   memory_min_mb   = local.size_classes[each.value.size_class].memory_min_mb
   disk_size       = local.size_classes[each.value.size_class].disk_size
