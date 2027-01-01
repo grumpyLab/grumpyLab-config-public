@@ -1,0 +1,21 @@
+# Example configuration: The mail hub: its name, the provider it sends through, who gets mail, and which hosts send none.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+# The hosts of the inventory group mail_relays hand their mail to the hub, on the one host of the group mail_hub.
+mail:
+  hub: {name: mail01.lab.example.net}
+  # The hub's way out. The two names are of secrets in the catalog (config/shared/secrets-manager-catalog.yaml), never the secrets themselves.
+  provider:
+    server: smtp.provider.example
+    user_env: MAIL_HUB_PROVIDER_USER
+    password_env: MAIL_HUB_PROVIDER_PASSWORD
+  # The only addresses the hub sends to; without them it sends nothing out.
+  recipients: [alerts@example.net]
+  # Where a failed mail goes. The provider sees it as the sender.
+  return_address: alerts@example.net
+  # Root's mail, and with it that of cron, at and the package updates. Empty: it stays on each host.
+  root_to: alerts@example.net
+  # Each host of managed_linux is in mail_relays or here, with the reason.
+  left_out:
+    workbench01: An agent's host sends no mail
+    workbench02: An agent's host sends no mail
