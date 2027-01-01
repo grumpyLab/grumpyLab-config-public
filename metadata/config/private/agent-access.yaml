@@ -32,7 +32,6 @@ agent_access_withheld:
 agent_access_exceptions:
   bastion01: A jump host, set up by hand
   bastion02: A jump host, set up by hand
-  mail01: Managed outside the framework
   vault01: Managed outside the framework
   fw01a: Configured by API
   fw01b: Configured by API

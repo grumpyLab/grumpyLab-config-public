@@ -27,8 +27,8 @@ infra02:
   value: 192.0.2.54
 mail01:
   ttl: 3600
-  type: A
-  value: 198.51.100.25
+  type: CNAME
+  value: app01.lab.example.net.
 node01:
   ttl: 3600
   type: A

@@ -11,3 +11,13 @@ podman_pod_services:
     started_by: timer
     makes_secrets: certbot makes the private keys
     parts: [config, secrets]
+  # The mail hub (mail.yaml). Local, because a message that the network storage is down has to get out.
+  - name: mail-hub
+    host: app01
+    uid: 70501
+    dns_name: mail01.lab.example.net
+    parts: [config, secrets, data]
+    local:
+      config: {reason: runs-without-nas}
+      data: {reason: runs-without-nas}
+    host_files: {/etc/ssl/certs: it checks the provider's certificate against the host's CAs}
