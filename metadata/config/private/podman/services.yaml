@@ -29,7 +29,7 @@ podman_pod_services:
     parts: [config, cache]
     cache_max_gb: 50   # when it is full, the packages go first that nobody has fetched for the longest time
 
-# The two shares of the pod layout (exports in hosts/storage/nfs-server.yaml): pods holds what has to be kept, scratch what can be fetched again.
+# The two shares of the pod layout (described in hosts/storage/nfs-server.yaml, which says how they are made): pods holds what has to be kept, scratch what can be fetched again.
 podman_pod_shares:
   pods: {server: nas01-fs.lab.example.net, export: /volume1/pods}
   scratch: {server: nas01-fs.lab.example.net, export: /volume2/scratch, max_gb: 200}
