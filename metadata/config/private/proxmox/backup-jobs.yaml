@@ -1,5 +1,7 @@
 # Example configuration: The Proxmox backup jobs per node, and the VMs that are not permanent; scripts/pve-backup-check compares them with the nodes.
 # Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# The VM IDs are those in hosts/infra/infra-vms.yaml and hosts/agents/agent-vms.yaml, each in a job of the node it is on. A VM without an ID there,
+# such as app01, isn't built yet.
 ---
 defaults:
   storage: nfs-nas01-vms
@@ -11,17 +13,24 @@ jobs:
     id: backup-example-1
     comment: Weekly
     schedule: sun 01:00
-    vms: [9001, 9002]
+    vms: [1053, 1062]  # infra01, workbench02
     keep_last: 4
     max_age_days: 9
   - node: node02
     id: backup-example-2
     comment: Monthly
     schedule: sun *-1..7 03:00
-    vms: [9003]
+    vms: [1054]  # infra02
     keep_last: 3
     max_age_days: 35
+  - node: node03
+    id: backup-example-3
+    comment: Weekly
+    schedule: sun 05:00
+    vms: [1061]  # workbench01
+    keep_last: 4
+    max_age_days: 9
 not_permanent:
   - node: node01
-    vmid: 9010
-    reason: an invented test VM that is rebuilt from code
+    vmid: 1070
+    reason: testbed01, the sandbox host, holds nothing of its own and is rebuilt from code

@@ -1,0 +1,7 @@
+# Example configuration: The hosts that serve together. A maintenance run takes at most one host of each entry.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# Without this file no maintenance run starts.
+---
+maintenance:
+  pairs:
+    - [infra01, infra02, dmz-dns01]  # the DNS servers; the first two also hold the directory
