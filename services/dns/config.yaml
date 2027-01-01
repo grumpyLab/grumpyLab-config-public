@@ -3,6 +3,8 @@
 ---
 manager:
   max_workers: 2
+  # A plan prints its checksum, and an apply does exactly the plan whose checksum it is given.
+  enable_checksum: true
   # Makes a PTR record for each A record, in the reverse zones that name auto-arpa as a source. An address with
   # several names gets one PTR, to the first name in the alphabet, unless a record sets auto_arpa_priority.
   auto_arpa:
