@@ -21,3 +21,21 @@ podman_pod_services:
       config: {reason: runs-without-nas}
       data: {reason: runs-without-nas}
     host_files: {/etc/ssl/certs: it checks the provider's certificate against the host's CAs}
+  # The package cache (package-cache.yaml), on both shares. Without the storage it doesn't run, and the hosts fetch directly.
+  - name: package-cache
+    host: app01
+    uid: 70502
+    dns_name: packages.lab.example.net
+    parts: [config, cache]
+    cache_max_gb: 50   # when it is full, the packages go first that nobody has fetched for the longest time
+
+# The two shares of the pod layout (described in hosts/storage/nfs-server.yaml, which says how they are made): pods holds what has to be kept, scratch what can be fetched again.
+podman_pod_shares:
+  pods: {server: nas01-fs.lab.example.net, export: /volume1/pods}
+  scratch: {server: nas01-fs.lab.example.net, export: /volume2/scratch, max_gb: 200}
+
+# What the host's firewall lets through to containers.
+podman_container_networks:
+  - {name: podman, interface: podman0, subnet: 10.88.0.0/16}
+podman_container_ports:
+  - {name: package-cache, network: podman, port: 3142, container_port: 3142, from: [192.0.2.0/24, 203.0.113.0/24]}

@@ -3,7 +3,8 @@
 ---
 name: nas01
 role: storage
-# The core only reads this host and compares it with this file; its settings are changed on the appliance itself.
+# The core compares this host with this file. It changes one thing there, the shares in synology_shares, and only with
+# `make storage-shares`; everything else is set on the appliance itself.
 management_model: validation-only
 platform: synology
 fqdn: nas01.lab.example.net
@@ -31,3 +32,12 @@ synology_nfs_exports:
   - path: /volume1/vms
     purpose: Shared datastore of the hypervisors (nfs-nas01-vms)
     clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]
+# The containers' two shares (podman_pod_shares). `make storage-shares SHARE=all` makes them, first with ANSIBLE_CHECK=1 as a
+# preview; do that before the first `make podman-converge`, which can't mount them otherwise. They have no clients here: the core
+# opens them to the storage_address of each host in podman_hosts.
+# Made by hand, they need the same: each of those addresses reads and writes, root becomes guest, a write is confirmed only when it
+# is stored, and the top folder has the mode below, so that each service's account can make its own folder in it.
+synology_shares:
+  - {name: pods, volume: /volume1, description: What the containers have to keep, recycle_bin: false, mode: "1777"}   # belongs in the appliance's own backup
+  # quota_gb is max_gb in podman/services.yaml, and needs Btrfs. On another volume: no_quota, with the reason.
+  - {name: scratch, volume: /volume2, description: What the containers can fetch again, quota_gb: 200, recycle_bin: false, mode: "1777"}

@@ -6,4 +6,5 @@ podman_hosts:
     fqdn: app01.lab.example.net
     segment: private-lab
     address: 203.0.113.42
+    storage_address: 198.18.2.42   # by which it uses the shares of the pod layout
     size_class: medium
