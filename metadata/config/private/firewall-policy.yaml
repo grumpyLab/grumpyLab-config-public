@@ -1,0 +1,22 @@
+# Example configuration: The firewall aliases that the configuration names; the core compares them with the firewall pair's.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# The comparison only reads (the core's opnsense-aliases.yml). An alias that only the firewall has is left alone.
+# The rules between the segments are not here: the core doesn't compare them yet.
+---
+aliases:
+  - name: primary_net
+    type: network
+    content: [192.0.2.0/24]
+    description: The primary segment
+  - name: dmz_net
+    type: network
+    content: [198.51.100.0/24]
+    description: The DMZ segment
+  - name: dns_servers
+    type: host
+    content: [192.0.2.31, 192.0.2.32]  # ns1 and ns2
+    description: The DNS servers on the primary segment
+  - name: dns_port
+    type: port
+    content: ["53"]
+    description: DNS
