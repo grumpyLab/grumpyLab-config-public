@@ -1,0 +1,10 @@
+---
+# Extra keys for Ansible's login, one for each automation host, which runs Ansible with a key of its own
+# (the core's docs/specifications/access-specification.md#extra-ansible-keys).
+# An entry has the host's `name`, its `public_key`, and its `address`, one IPv4 address. Hosts accept the key
+# from that address only.
+# Keep the empty list when there are no such keys: it takes them off the hosts at their next converge.
+# A missing file leaves them there.
+ansible_login_keys: []
+# To keep these keys off some hosts, name their inventory groups in `ansible_login_keys_not_on`, for example
+# [agent_hosts]. Proxmox nodes never get them.
