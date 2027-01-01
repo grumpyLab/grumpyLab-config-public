@@ -57,6 +57,10 @@ ns3:
   ttl: 3600
   type: A
   value: 198.51.100.33
+packages:
+  ttl: 3600
+  type: CNAME
+  value: app01.lab.example.net.
 ldap01:
   ttl: 3600
   type: CNAME

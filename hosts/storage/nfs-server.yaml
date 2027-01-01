@@ -31,3 +31,9 @@ synology_nfs_exports:
   - path: /volume1/vms
     purpose: Shared datastore of the hypervisors (nfs-nas01-vms)
     clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]
+  - path: /volume1/pods
+    purpose: What the containers have to keep (podman_pod_shares, pods)
+    clients: [198.18.2.42]
+  - path: /volume2/scratch
+    purpose: What the containers can fetch again (podman_pod_shares, scratch)
+    clients: [198.18.2.42]

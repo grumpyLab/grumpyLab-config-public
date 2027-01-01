@@ -1,0 +1,12 @@
+# Example configuration: The package cache, which fetches each package from the internet once: its name, who may use it, and which distributions ask it.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+---
+# It runs on the one host of the inventory group package_cache. Its account, folders and size are in its entry in podman/services.yaml.
+# The image is a setting of the core's role (package_cache_image), by digest; without one the role refuses to run.
+package_cache:
+  name: packages.lab.example.net
+  # Who may use it. The same networks are at its port in podman/services.yaml, for the host's firewall.
+  clients: [192.0.2.0/24, 203.0.113.0/24]
+  distributions: [debian, ubuntu, rocky, proxmox]
+  # Whose hosts ask it. Empty: they all fetch directly. Add one distribution at a time, then converge the base of its hosts.
+  used_by: []
