@@ -18,7 +18,8 @@ identity_server:
   # Later than the renewal (renew_before_days in certificates.yaml), so that a failure means a renewal that didn't happen.
   tls_min_days: 14
 # Personal logins on every managed Linux VM, which the base sets up: the directory groups whose members may log in,
-# and the one whose members may use sudo. A host that still keeps its local accounts is named in not_yet: [NAME].
+# and the one whose members may use sudo. A host that still keeps its local
+# accounts is named in not_yet, with the reason and the end: {NAME: "why, and until when"}.
 identity_client:
   bind_password_env: LDAP_BIND_PASSWORD
   admin_group: lab-admins
