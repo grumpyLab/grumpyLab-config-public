@@ -45,6 +45,7 @@ module "sandbox_host" {
   cpu_type        = "host"
   cores           = local.outer.sizing.cores
   memory_mb       = local.outer.sizing.memory_mib
+  memory_min_mb   = 0 # no balloon device: the host keeps its memory
   disk_size       = local.outer.sizing.disk_gib
   datastore_id    = local.outer.sizing.storage
   bridge          = local.outer.network.bridge
