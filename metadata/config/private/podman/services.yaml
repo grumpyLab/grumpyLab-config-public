@@ -34,6 +34,9 @@ podman_pod_shares:
   pods: {server: nas01-fs.lab.example.net, export: /volume1/pods}
   scratch: {server: nas01-fs.lab.example.net, export: /volume2/scratch, max_gb: 200}
 
+# Who may reach SSH on the container hosts: the jump hosts, and where Ansible logs in from. Without this list every network may.
+podman_firewall_ssh_from: [192.0.2.20, 192.0.2.21, 192.0.2.40]
+
 # What the host's firewall lets through to containers.
 podman_container_networks:
   - {name: podman, interface: podman0, subnet: 10.88.0.0/16}
