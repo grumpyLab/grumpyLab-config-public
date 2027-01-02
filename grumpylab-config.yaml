@@ -3,3 +3,4 @@ example: true
 # Files that this configuration has and another one may leave out. A core that checks this list runs no playbook while one of them is missing.
 files:
   - hosts/infra/infra-physical.yaml
+  - metadata/config/private/network-drives.yaml

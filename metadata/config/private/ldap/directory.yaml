@@ -17,13 +17,13 @@ identity_server:
   tls_service_names: [ldap01, ldap02]
   # Later than the renewal (renew_before_days in certificates.yaml), so that a failure means a renewal that didn't happen.
   tls_min_days: 14
-# Personal logins on ordinary hosts: who may log in to the hosts of a group or to one host, and who may use sudo there.
+# Personal logins on every managed Linux VM, which the base sets up: the directory groups whose members may log in,
+# and the one whose members may use sudo. A host that still keeps its local
+# accounts is named in not_yet, with the reason and the end: {NAME: "why, and until when"}.
 identity_client:
   bind_password_env: LDAP_BIND_PASSWORD
   admin_group: lab-admins
-  login_groups:
-    ldap_clients: [lab-admins]
-    app01: [lab-developers]
+  login_groups: [lab-admins, lab-developers]
 identity_server_profiles:
   production:
     schemas: [core, cosine, nis, inetorgperson]
