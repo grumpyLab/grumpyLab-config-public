@@ -13,7 +13,7 @@ manager:
 providers:
   zones:
     class: octodns.provider.yaml.YamlProvider
-    directory: ./zones
+    directory: ./services/dns/zones
     default_ttl: 300
     enforce_order: true
   # The primary DNS server, changed through signed updates (RFC 2136). Host and port come from the environment when
@@ -29,7 +29,7 @@ providers:
   # Instead of a server: writes the zones into files. For an installation that hasn't moved to its own servers yet.
   private_yaml:
     class: octodns.provider.yaml.YamlProvider
-    directory: ./rendered/private
+    directory: ./services/dns/rendered/private
     default_ttl: 300
     enforce_order: true
 zones:
