@@ -1,0 +1,8 @@
+# Example configuration: The network drives that autofs mounts on the managed Linux VMs, the people's homes first.
+# Every value is invented; names and addresses come from the core's docs/example-lab.yaml.
+# The rules are in the core's docs/specifications/technical-specification.md#ldap-clients.
+---
+autofs_client_mounts:
+  - {mountpoint: /vol/home, source: "198.18.2.5:/volume1/home"}
+  # A drive that not every host needs names the inventory groups that do.
+  - {mountpoint: /vol/media, source: "198.18.2.5:/volume1/media", groups: [podman_hosts]}
