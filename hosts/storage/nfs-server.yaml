@@ -25,6 +25,10 @@ ansible_endpoint: 198.18.2.5
 addresses:
   primary: 192.0.2.5
   fs: 198.18.2.5
+# The version of DSM, as DSM shows it. `make validate SERVICE=nfs` names another one: correct this after an update.
+dsm: {version: 7.4.0-12345 Update 3}
+# The NFS service itself, which the same command compares: which versions it offers, and the largest packets in bytes.
+nfs_service: {enabled: true, versions: [3], read_packet_bytes: 16384, write_packet_bytes: 16384}
 # `make validate SERVICE=nfs` compares these with the appliance, both ways: a client too many is reported too.
 synology_nfs_trusted_networks: [198.18.2.0/24]
 synology_nfs_required_clients: [198.18.2.11, 198.18.2.12, 198.18.2.13]
